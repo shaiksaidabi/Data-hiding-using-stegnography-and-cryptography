@@ -1,0 +1,20 @@
+/* ...existing code... */
+
+/* Styling for steganographic image display */
+.img-fluid {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    max-width: 100%;
+}
+
+.btn-primary {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.ml-2 {
+    margin-left: 0.5rem;
+}
+
+/* ...existing code... */

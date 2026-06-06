@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | STEGAVERSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        dark: '#0F172A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'gradient': 'gradient 15s ease infinite alternate',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)', opacity: 0.6 },
+                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)', opacity: 1 }
+                        },
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Web3 glowing orbs effect */
+        .web3-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            mix-blend-mode: screen;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa, #93c5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        .animated-gradient {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3460, #1a5fb4);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .hover-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hover-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        .hover-button:hover:before {
+            left: 100%;
+        }
+        .input-animated {
+            transition: all 0.3s ease;
+        }
+        .input-animated:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(to right, #3b82f6, #93c5fd);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Web3 Glowing Background -->
+    <div class="web3-background" id="web3-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900/90 backdrop-blur-sm border-b border-gray-800/50 px-4 py-4 fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3 group">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-300"></div>
+                    <i class="fas fa-shield-alt text-blue-500 text-2xl relative z-10 group-hover:rotate-12 transition-transform duration-300"></i>
+                </div>
+                <span class="text-xl font-bold tracking-wider relative">
+                    <span class="gradient-text">STEGAVERSE</span>
+                </span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <a href="/login" class="px-4 py-2 text-blue-400 border border-blue-400/70 rounded-md hover:bg-blue-400/10 hover:border-blue-300 transition duration-300">Login</a>
+                <a href="/register" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 rounded-md hover:from-blue-500 hover:to-blue-600 hover:shadow-lg hover:shadow-blue-500/30 transition duration-300">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="min-h-screen flex items-center justify-center py-12 px-4 animated-gradient">
+        <div class="absolute top-40 right-10 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 left-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-md w-full space-y-8 bg-gray-900/80 p-8 rounded-xl backdrop-blur-sm border border-gray-800/50 shadow-xl relative z-10 transition-all duration-500 hover:shadow-blue-500/5">
+            <div class="text-center">
+                <h2 class="mt-2 text-3xl font-bold gradient-text">Join StegaVerse</h2>
+                <p class="mt-2 text-sm text-gray-400">
+                    Already have an account?
+                    <a href="/login" class="text-blue-400 hover:text-blue-300 transition duration-300">
+                        Sign in instead
+                    </a>
+                </p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="bg-gray-800/80 border border-gray-700/50 text-white px-4 py-3 rounded-lg relative mb-4 backdrop-blur-sm animate-pulse-slow" role="alert">
+                            <span class="block sm:inline">{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form class="mt-8 space-y-6" action="/register" method="POST">
+                <div class="rounded-md shadow-sm -space-y-px">
+                    <div class="mb-5">
+                        <label for="username" class="block text-sm font-medium text-gray-400 mb-1">Username</label>
+                        <div class="flex items-center group">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-700 bg-gray-800/50 text-gray-400 text-sm group-hover:border-blue-500/30 transition duration-300">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input id="username" name="username" type="text" autocomplete="username" required 
+                                class="input-animated appearance-none rounded-none rounded-r-md relative block w-full px-3 py-3 border border-gray-700 placeholder-gray-500 text-white bg-gray-800/50 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm group-hover:border-blue-500/30 transition duration-300" 
+                                placeholder="Choose a username">
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label for="email" class="block text-sm font-medium text-gray-400 mb-1">Email Address</label>
+                        <div class="flex items-center group">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-700 bg-gray-800/50 text-gray-400 text-sm group-hover:border-blue-500/30 transition duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <input id="email" name="email" type="email" autocomplete="email" required 
+                                class="input-animated appearance-none rounded-none rounded-r-md relative block w-full px-3 py-3 border border-gray-700 placeholder-gray-500 text-white bg-gray-800/50 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm group-hover:border-blue-500/30 transition duration-300" 
+                                placeholder="Your email address">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-400 mb-1">Password</label>
+                        <div class="flex items-center group">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-700 bg-gray-800/50 text-gray-400 text-sm group-hover:border-blue-500/30 transition duration-300">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input id="password" name="password" type="password" autocomplete="new-password" required 
+                                class="input-animated appearance-none rounded-none rounded-r-md relative block w-full px-3 py-3 border border-gray-700 placeholder-gray-500 text-white bg-gray-800/50 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm group-hover:border-blue-500/30 transition duration-300" 
+                                placeholder="Create a strong password">
+                        </div>
+                        <div class="mt-2 flex justify-end">
+                            <span class="text-xs text-gray-500">At least 8 characters with numbers & symbols</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mt-4 group">
+                    <input id="agree-terms" name="agree-terms" type="checkbox" required
+                        class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-500 rounded bg-gray-700 transition duration-300">
+                    <label for="agree-terms" class="ml-2 block text-sm text-gray-400 group-hover:text-gray-300 transition duration-300">
+                        I agree to the <a href="#" class="text-blue-400 hover:text-blue-300 transition duration-300">Terms of Service</a> and <a href="#" class="text-blue-400 hover:text-blue-300 transition duration-300">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit" 
+                        class="hover-button group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 hover:shadow-lg hover:shadow-blue-500/30 transition duration-300">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i class="fas fa-user-plus text-blue-300 group-hover:text-blue-200"></i>
+                        </span>
+                        Create Account
+                    </button>
+                </div>
+            </form>
+            
+            <div class="relative mt-6">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-gray-700/50"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="px-2 bg-gray-900/80 text-sm text-gray-400">Or sign up with</span>
+                </div>
+            </div>
+            
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <a href="#" class="w-full flex items-center justify-center px-4 py-2 border border-gray-700 rounded-md shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-800 transition duration-300">
+                    <i class="fab fa-google text-lg mr-2"></i>
+                    Google
+                </a>
+                <a href="#" class="w-full flex items-center justify-center px-4 py-2 border border-gray-700 rounded-md shadow-sm text-sm font-medium text-gray-300 hover:bg-gray-800 transition duration-300">
+                    <i class="fab fa-github text-lg mr-2"></i>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm py-6 border-t border-gray-800/50 relative">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-300"></div>
+                    <i class="fas fa-shield-alt text-blue-500 text-xl relative z-10"></i>
+                </div>
+                <span class="text-lg font-bold tracking-wider gradient-text">STEGAVERSE</span>
+            </div>
+            <p class="text-gray-500">&copy; 2025 StegaVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Web3 background animation script -->
+    <script>
+        // Create animated orbs in background
+        function createOrbs() {
+            const bg = document.getElementById('web3-bg');
+            const colors = ['rgba(59, 130, 246, 0.5)', 'rgba(139, 92, 246, 0.5)', 'rgba(16, 185, 129, 0.5)', 'rgba(6, 182, 212, 0.5)'];
+            
+            for (let i = 0; i < 6; i++) {
+                const orb = document.createElement('div');
+                orb.classList.add('orb');
+                
+                // Random properties
+                const size = Math.random() * 250 + 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animDuration = Math.random() * 20 + 10;
+                
+                // Set orb style
+                orb.style.width = `${size}px`;
+                orb.style.height = `${size}px`;
+                orb.style.backgroundColor = color;
+                orb.style.left = `${left}%`;
+                orb.style.top = `${top}%`;
+                
+                // Animate orb
+                orb.animate(
+                    [
+                        { transform: 'translate(0, 0)' },
+                        { transform: `translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px)` },
+                        { transform: 'translate(0, 0)' }
+                    ],
+                    {
+                        duration: animDuration * 1000,
+                        iterations: Infinity,
+                        direction: 'alternate',
+                        easing: 'ease-in-out'
+                    }
+                );
+                
+                bg.appendChild(orb);
+            }
+        }
+
+        // Sticky navbar effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-3');
+                    navbar.classList.add('shadow-lg');
+                    navbar.classList.add('shadow-black/10');
+                } else {
+                    navbar.classList.remove('py-3');
+                    navbar.classList.remove('shadow-lg');
+                    navbar.classList.remove('shadow-black/10');
+                }
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createOrbs();
+            initNavbar();
+            
+            // Password strength indicator could be added here
+            const passwordInput = document.getElementById('password');
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    // Could add password strength visualization here
+                });
+            }
+        });
+    </script>
+</body>
+</html>

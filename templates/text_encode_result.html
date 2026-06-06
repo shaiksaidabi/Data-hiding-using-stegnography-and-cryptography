@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Steganographic Image</h2>
+    
+    <div class="text-center">
+        <img src="{{ url_for('static', filename=processed_image) }}" alt="Steganographic Image" class="img-fluid">
+        
+        <div class="mt-3">
+            <a href="{{ url_for('static', filename=processed_image) }}" download class="btn btn-primary">
+                Download Image
+            </a>
+        </div>
+    </div>
+    
+    <div class="text-center mt-3">
+        <a href="{{ url_for('text_encode') }}" class="btn btn-secondary">Encode Another Image</a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

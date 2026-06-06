@@ -1,0 +1,38 @@
+{% extends 'audio.html' %}
+{% block title %}STEGAVERSE | Audio Decode{% endblock %}
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto bg-gray-800 rounded-lg shadow-lg p-8">
+        <div class="mb-6">
+            <h1 class="text-3xl font-bold text-blue-400 mb-2">Audio Decoding</h1>
+            <p class="text-gray-400">Extract hidden messages from audio files</p>
+        </div>
+
+        <form action="/audio/decode-result" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">
+                    <i class="fas fa-music mr-2"></i>Upload Encrypted Audio
+                </label>
+                <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-600 border-dashed rounded-md hover:border-blue-500 transition-colors">
+                    <div class="space-y-1 text-center">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400"></i>
+                        <div class="flex text-sm text-gray-400">
+                            <label class="relative cursor-pointer rounded-md font-medium text-blue-400 hover:text-blue-500">
+                                <span>Upload a file</span>
+                                <input type="file" name="audio" accept="audio/*" class="sr-only" required>
+                            </label>
+                            <p class="pl-1">or drag and drop</p>
+                        </div>
+                        <p class="text-xs text-gray-500">WAV, MP3 up to 10MB</p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" 
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-unlock mr-2"></i>Decode Audio
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

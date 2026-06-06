@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEGAVERSE | Secure Message Hiding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        dark: '#0F172A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'gradient': 'gradient 15s ease infinite alternate',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)', opacity: 0.6 },
+                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)', opacity: 1 }
+                        },
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Web3 glowing orbs effect */
+        .web3-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            mix-blend-mode: screen;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #60a5fa, #93c5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(to right, #3b82f6, #93c5fd);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .animated-gradient {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3460, #1a5fb4);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .hero-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        .hero-button:hover:before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Web3 Glowing Background -->
+    <div class="web3-background" id="web3-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900/90 backdrop-blur-sm border-b border-gray-800/50 px-4 py-4 fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3 group">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-300"></div>
+                    <i class="fas fa-shield-alt text-blue-500 text-2xl relative z-10 group-hover:rotate-12 transition-transform duration-300"></i>
+                </div>
+                <span class="text-xl font-bold tracking-wider relative">
+                    <span class="gradient-text">STEGAVERSE</span>
+                </span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#features" class="nav-link hover:text-blue-400 transition">Features</a>
+                <a href="#how-it-works" class="nav-link hover:text-blue-400 transition">How It Works</a>
+                <a href="#benefits" class="nav-link hover:text-blue-400 transition">Benefits</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="/login" class="px-4 py-2 text-blue-400 border border-blue-400/70 rounded-md hover:bg-blue-400/10 hover:border-blue-300 transition duration-300">Login</a>
+                <a href="/register" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 rounded-md hover:from-blue-500 hover:to-blue-600 hover:shadow-lg hover:shadow-blue-500/30 transition duration-300">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 animated-gradient relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-indigo-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6 animate-fade-in">
+                        Hide Your <span class="gradient-text">Secret Messages</span> in Plain Sight
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8">
+                        StegaVerse provides military-grade steganography to securely hide your confidential information within ordinary files.
+                    </p>
+                    <div class="flex space-x-4 animate-float">
+                        <a href="/register" class="hero-button px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-500 rounded-md hover:shadow-lg hover:shadow-blue-500/30 transition duration-300 text-lg font-medium">Get Started</a>
+                        <a href="#how-it-works" class="hero-button px-8 py-3 border border-gray-600 rounded-md hover:border-blue-500 hover:text-blue-400 hover:bg-blue-500/5 transition duration-300 text-lg font-medium">Learn More</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative group animate-float" style="animation-delay: 1s;">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg blur opacity-30 group-hover:opacity-60 transition duration-1000"></div>
+                        <img src="https://c4.wallpaperflare.com/wallpaper/892/836/1010/steganography-hd-wallpaper-preview.jpg" 
+                            alt="Steganography Concept" 
+                            class="relative rounded-lg shadow-2xl w-full transform transition duration-500 group-hover:scale-[1.02]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-800/80 backdrop-blur-sm relative">
+        <div class="absolute top-1/2 left-1/4 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl animate-spin-slow"></div>
+        <div class="absolute bottom-1/4 right-1/3 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl animate-spin-slow" style="animation-delay: 3s;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text">Advanced Steganography Features</h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-16">Powerful tools to protect your sensitive information with cutting-edge technology</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="hover-card bg-gray-900/80 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-gray-800/50 hover:border-blue-500/30 hover:shadow-blue-500/20 transition duration-300">
+                    <div class="text-blue-500 text-4xl mb-6 relative group">
+                        <div class="absolute -inset-2 bg-blue-500/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <i class="fas fa-file-image relative animate-pulse-slow"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Text in Image</h3>
+                    <p class="text-gray-400">Hide your text messages within innocent-looking images without any visible changes.</p>
+                </div>
+                <div class="hover-card bg-gray-900/80 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-gray-800/50 hover:border-purple-500/30 hover:shadow-purple-500/20 transition duration-300">
+                    <div class="text-purple-500 text-4xl mb-6 relative group">
+                        <div class="absolute -inset-2 bg-purple-500/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <i class="fas fa-images relative animate-pulse-slow"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Image in Image</h3>
+                    <p class="text-gray-400">Conceal entire images within other images using advanced steganographic techniques.</p>
+                </div>
+                <div class="hover-card bg-gray-900/80 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-gray-800/50 hover:border-green-500/30 hover:shadow-green-500/20 transition duration-300">
+                    <div class="text-green-500 text-4xl mb-6 relative group">
+                        <div class="absolute -inset-2 bg-green-500/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <i class="fas fa-music relative animate-pulse-slow"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Text in Audio</h3>
+                    <p class="text-gray-400">Embed your confidential messages within audio files without affecting sound quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-900 relative">
+        <div class="absolute w-full h-full top-0 left-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-gray-900 to-gray-900"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text">How StegaVerse Works</h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-16">Four simple steps to secure your sensitive information</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center hover-card">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition">
+                        <span class="text-xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Register</h3>
+                    <p class="text-gray-400">Create your secure account to access all steganography features</p>
+                </div>
+                <div class="text-center hover-card">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition">
+                        <span class="text-xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Choose Method</h3>
+                    <p class="text-gray-400">Select from text, image, or audio steganography options</p>
+                </div>
+                <div class="text-center hover-card">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30 group-hover:shadow-purple-500/50 transition">
+                        <span class="text-xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Encode Message</h3>
+                    <p class="text-gray-400">Upload your files and enter the secret message to hide</p>
+                </div>
+                <div class="text-center hover-card">
+                    <div class="w-20 h-20 bg-gradient-to-br from-indigo-600 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-indigo-500/30 group-hover:shadow-indigo-500/50 transition">
+                        <span class="text-xl font-bold">4</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Share Safely</h3>
+                    <p class="text-gray-400">Download and share the steganographic file securely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-gray-800/80 backdrop-blur-sm relative">
+        <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-600/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-purple-600/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text">Why Choose StegaVerse?</h2>
+            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-16">Industry-leading features with user experience at the core</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="flex items-start space-x-4 p-6 bg-gray-900/50 backdrop-blur-sm rounded-xl hover:bg-gray-900/80 border border-gray-800/50 hover:border-blue-500/20 transition-all duration-300 hover-card group">
+                    <div class="text-blue-500 text-2xl mt-1 group-hover:text-blue-400 transition-colors duration-300">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors duration-300">End-to-End Security</h3>
+                        <p class="text-gray-400">Your data never leaves your device unprotected. All processing happens client-side for maximum security.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4 p-6 bg-gray-900/50 backdrop-blur-sm rounded-xl hover:bg-gray-900/80 border border-gray-800/50 hover:border-purple-500/20 transition-all duration-300 hover-card group">
+                    <div class="text-purple-500 text-2xl mt-1 group-hover:text-purple-400 transition-colors duration-300">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-purple-400 transition-colors duration-300">Total Privacy</h3>
+                        <p class="text-gray-400">We don't store your steganographic data. Your secrets remain yours alone.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4 p-6 bg-gray-900/50 backdrop-blur-sm rounded-xl hover:bg-gray-900/80 border border-gray-800/50 hover:border-green-500/20 transition-all duration-300 hover-card group">
+                    <div class="text-green-500 text-2xl mt-1 group-hover:text-green-400 transition-colors duration-300">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-green-400 transition-colors duration-300">Fast Processing</h3>
+                        <p class="text-gray-400">Advanced algorithms ensure quick encoding and decoding without compromising on quality.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4 p-6 bg-gray-900/50 backdrop-blur-sm rounded-xl hover:bg-gray-900/80 border border-gray-800/50 hover:border-indigo-500/20 transition-all duration-300 hover-card group">
+                    <div class="text-indigo-500 text-2xl mt-1 group-hover:text-indigo-400 transition-colors duration-300">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-indigo-400 transition-colors duration-300">User-Friendly Interface</h3>
+                        <p class="text-gray-400">No technical knowledge required. Our intuitive platform makes steganography accessible to everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 animated-gradient relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-gray-900 to-gray-900"></div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Ready to Secure Your Communications?</h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Join thousands of users who trust StegaVerse for their secure data hiding needs.
+                </p>
+                <a href="/register" class="hero-button px-10 py-4 bg-gradient-to-r from-blue-600 to-blue-500 rounded-md hover:shadow-lg hover:shadow-blue-500/30 transition duration-300 text-lg font-medium inline-block animate-pulse-slow">Get Started Now</a>
+                <div class="mt-6 flex justify-center space-x-6">
+                    <span class="flex items-center text-gray-400">
+                        <i class="fas fa-shield-alt mr-2 text-blue-500"></i> 256-bit Encryption
+                    </span>
+                    <span class="flex items-center text-gray-400">
+                        <i class="fas fa-laptop-code mr-2 text-blue-500"></i> Browser-Based
+                    </span>
+                    <span class="flex items-center text-gray-400">
+                        <i class="fas fa-user-shield mr-2 text-blue-500"></i> 100% Private
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm py-12 border-t border-gray-800/50 relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4 group">
+                        <div class="relative">
+                            <div class="absolute -inset-1 bg-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-300"></div>
+                            <i class="fas fa-shield-alt text-blue-500 text-2xl relative z-10"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-wider gradient-text">STEGAVERSE</span>
+                    </div>
+                    <p class="text-gray-400">Secure steganography for the digital age</p>
+                </div>
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-12">
+                    <div>
+                        <h4 class="text-lg font-medium mb-3 gradient-text">Navigation</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#features" class="hover:text-blue-400 transition">Features</a></li>
+                            <li><a href="#how-it-works" class="hover:text-blue-400 transition">How It Works</a></li>
+                            <li><a href="#benefits" class="hover:text-blue-400 transition">Benefits</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-medium mb-3 gradient-text">Account</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="/register" class="hover:text-blue-400 transition">Register</a></li>
+                            <li><a href="/login" class="hover:text-blue-400 transition">Login</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 pt-8 border-t border-gray-800/50 text-center text-gray-500">
+                <p>&copy; 2025 StegaVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Web3 background animation script -->
+    <script>
+        // Create animated orbs in background
+        function createOrbs() {
+            const bg = document.getElementById('web3-bg');
+            const colors = ['rgba(59, 130, 246, 0.5)', 'rgba(139, 92, 246, 0.5)', 'rgba(16, 185, 129, 0.5)', 'rgba(6, 182, 212, 0.5)'];
+            
+            for (let i = 0; i < 8; i++) {
+                const orb = document.createElement('div');
+                orb.classList.add('orb');
+                
+                // Random properties
+                const size = Math.random() * 300 + 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const animDuration = Math.random() * 20 + 10;
+                
+                // Set orb style
+                orb.style.width = `${size}px`;
+                orb.style.height = `${size}px`;
+                orb.style.backgroundColor = color;
+                orb.style.left = `${left}%`;
+                orb.style.top = `${top}%`;
+                
+                // Animate orb
+                orb.animate(
+                    [
+                        { transform: 'translate(0, 0)' },
+                        { transform: `translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px)` },
+                        { transform: 'translate(0, 0)' }
+                    ],
+                    {
+                        duration: animDuration * 1000,
+                        iterations: Infinity,
+                        direction: 'alternate',
+                        easing: 'ease-in-out'
+                    }
+                );
+                
+                bg.appendChild(orb);
+            }
+        }
+
+        // Sticky navbar effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('py-3');
+                    navbar.classList.add('shadow-lg');
+                    navbar.classList.add('shadow-black/10');
+                } else {
+                    navbar.classList.remove('py-3');
+                    navbar.classList.remove('shadow-lg');
+                    navbar.classList.remove('shadow-black/10');
+                }
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createOrbs();
+            initNavbar();
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
